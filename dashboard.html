@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Dashboard — HashMicro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#B3132B',
+                        'on-primary': '#FFFFFF',
+                        'primary-active': '#8A0D20',
+                        'primary-soft': '#FFEDEB',
+                        'kpi-amber': '#F5A100',
+                        'kpi-green': '#2DB52D',
+                        'kpi-crimson': '#C8102E',
+                        'success-text': '#15803D',
+                        'success-soft': '#DCFCE7',
+                        'warning-text': '#B45309',
+                        'warning-soft': '#FEF3C7',
+                        'surface': '#F5F5F7',
+                        'on-surface': '#1E293B',
+                        'surface-card': '#FFFFFF',
+                        'on-surface-card': '#1E293B',
+                        'on-surface-muted': '#475569',
+                        'outline': '#E2E8F0',
+                        'outline-subtle': '#F1F5F9',
+                        'track-muted': '#E5E7EB',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm-semibold': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'label-lg-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex bg-surface">
+        <!-- Left Sidebar (identical on every page) -->
+        <aside
+            class="w-60 shrink-0 bg-[#BF1E2E] text-on-primary sticky top-0 h-screen self-start flex flex-col px-gutter-md py-gutter-lg gap-gutter-xl">
+            <!-- HashMicro logo -->
+            <a href="dashboard.html" aria-label="HashMicro" class="block px-gutter-sm pt-gutter-sm">
+                <img src="logo-white.png" alt="HashMicro" class="w-44 h-auto block">
+            </a>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-sm">
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+                    <span class="font-label text-label-lg ">Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+                    <span class="font-label text-label-lg ">Sales</span>
+                </a>
+                <a href="dashboard.html" aria-current="page"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg bg-[#90070B] ring-1 ring-inset ring-[#A30C16] text-on-primary shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">currency_exchange</span>
+                    <span class="font-label text-label-lg font-semibold">Accounting</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+                    <span class="font-label text-label-lg ">Inventory</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+                    <span class="font-label text-label-lg ">Procurement</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+                    <span class="font-label text-label-lg ">POS</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Page Header -->
+            <header class="flex flex-wrap items-baseline gap-gutter-md">
+                <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                    Accounting Dashboard</h1>
+                <span class="font-body text-body-md text-on-surface-muted tabular-nums"
+                    data-design-text-token="body-md">01/04/24 - 01/04/25</span>
+            </header>
+
+            <!-- Accounting sub-navigation (same on every page) -->
+            <nav aria-label="Accounting sections" class="flex flex-wrap gap-gutter-xs border-b border-outline -mt-gutter-sm">
+                <a href="dashboard.html" aria-current="page"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-[#BF1E2E] font-label text-label-lg-semibold text-[#BF1E2E]">Overview</a>
+                <a href="invoice.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Invoices</a>
+                <a href="budget.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Budget</a>
+                <a href="tax.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Tax</a>
+                <a href="bankrecon.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Reconciliation</a>
+            </nav>
+
+            <!-- KPI Cards Row -->
+            <section aria-label="Key Financial Metrics"
+                class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+                <!-- Current Balance -->
+                <article data-component-id="kpi-card-amber" data-component-type="card" data-component-variant="filled"
+                    class="relative overflow-hidden bg-kpi-amber text-on-primary rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.06)] flex flex-col justify-between min-h-32">
+                    <div class="relative z-10 flex flex-col gap-gutter-sm">
+                        <span class="font-label text-label-lg-semibold text-on-primary"
+                            data-design-text-token="label-lg-semibold">Current Balance</span>
+                        <p class="font-display text-display-lg text-on-primary tabular-nums"
+                            data-design-text-token="display-lg">IDR 16B</p>
+                    </div>
+                    <span
+                        class="material-symbols-outlined absolute right-4 bottom-2 text-7xl text-on-primary/20 select-none pointer-events-none"
+                        aria-hidden="true">account_balance_wallet</span>
+                </article>
+
+                <!-- Total Income -->
+                <article data-component-id="kpi-card-green" data-component-type="card" data-component-variant="filled"
+                    class="relative overflow-hidden bg-kpi-green text-on-primary rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.06)] flex flex-col justify-between min-h-32">
+                    <div class="relative z-10 flex flex-col gap-gutter-sm">
+                        <span class="font-label text-label-lg-semibold text-on-primary"
+                            data-design-text-token="label-lg-semibold">Total Income</span>
+                        <p class="font-display text-display-lg text-on-primary tabular-nums"
+                            data-design-text-token="display-lg">IDR 165B</p>
+                    </div>
+                    <span
+                        class="material-symbols-outlined absolute right-4 bottom-2 text-7xl text-on-primary/20 select-none pointer-events-none"
+                        aria-hidden="true">trending_up</span>
+                </article>
+
+                <!-- Total Expenses -->
+                <article data-component-id="kpi-card-crimson" data-component-type="card" data-component-variant="filled"
+                    class="relative overflow-hidden bg-kpi-crimson text-on-primary rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.06)] flex flex-col justify-between min-h-32">
+                    <div class="relative z-10 flex flex-col gap-gutter-sm">
+                        <span class="font-label text-label-lg-semibold text-on-primary"
+                            data-design-text-token="label-lg-semibold">Total Expenses</span>
+                        <p class="font-display text-display-lg text-on-primary tabular-nums"
+                            data-design-text-token="display-lg">IDR 150B</p>
+                    </div>
+                    <span
+                        class="material-symbols-outlined absolute right-4 bottom-2 text-7xl text-on-primary/20 select-none pointer-events-none"
+                        aria-hidden="true">trending_down</span>
+                </article>
+            </section>
+
+            <!-- Main Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+                <!-- Left Column: General Ledger + Bank Reconciliation -->
+                <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+                    <!-- General Ledger Card -->
+                    <article data-component-id="card-general-ledger" data-component-type="card"
+                        data-component-variant="action"
+                        class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md flex-1">
+                        <header>
+                            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                                General Ledger</h2>
+                        </header>
+
+                        <!-- Account 1: Cash & Cash Equivalent -->
+                        <section class="flex flex-col gap-gutter-xs">
+                            <h3 class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Account:
+                                1-1000 Cash &amp; Cash Equivalent</h3>
+                            <div data-component-id="table-cash" data-component-type="table"
+                                data-component-variant="standard" class="w-full overflow-x-auto">
+                                <table class="w-full border-collapse text-left">
+                                    <thead>
+                                        <tr class="border-b border-outline">
+                                            <th scope="col"
+                                                class="py-gutter-xs pr-gutter-md font-label text-label-sm text-on-surface-muted">
+                                                <span data-design-text-token="label-sm">Date</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs px-gutter-md font-label text-label-sm text-on-surface-muted">
+                                                <span data-design-text-token="label-sm">Description</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs px-gutter-md font-label text-label-sm text-on-surface-muted text-right">
+                                                <span data-design-text-token="label-sm">Debit</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs px-gutter-md font-label text-label-sm text-on-surface-muted text-right">
+                                                <span data-design-text-token="label-sm">Credit</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs pl-gutter-md font-label text-label-sm text-on-surface-muted text-right">
+                                                <span data-design-text-token="label-sm">Balance</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-outline-subtle">
+                                        <tr>
+                                            <td
+                                                class="py-gutter-xs pr-gutter-md font-body text-body-sm text-on-surface tabular-nums">
+                                                <span data-design-text-token="body-sm">01/01/2024</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm text-on-surface">
+                                                <span data-design-text-token="body-sm">INV/25/01/001</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">12,000,000,000</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface-muted text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">-</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs pl-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">12,000,000,000</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                class="py-gutter-xs pr-gutter-md font-body text-body-sm text-on-surface tabular-nums">
+                                                <span data-design-text-token="body-sm">05/01/2024</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm text-on-surface">
+                                                <span data-design-text-token="body-sm">INV/25/01/002</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">4,500,000,000</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface-muted text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">-</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs pl-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">16,500,000,000</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                class="py-gutter-xs pr-gutter-md font-body text-body-sm text-on-surface tabular-nums">
+                                                <span data-design-text-token="body-sm">12/01/2024</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm text-on-surface">
+                                                <span data-design-text-token="body-sm">INV/25/01/003</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface-muted text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">-</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">3,000,000,000</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs pl-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">13,500,000,000</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                class="py-gutter-xs pr-gutter-md font-body text-body-sm text-on-surface tabular-nums">
+                                                <span data-design-text-token="body-sm">25/01/2024</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm text-on-surface">
+                                                <span data-design-text-token="body-sm">INV/25/01/004</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">2,510,000,000</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface-muted text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">-</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs pl-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">16,010,000,000</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <!-- Account 2: Inventory -->
+                        <section class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                            <h3 class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Account:
+                                1-1200 Inventory</h3>
+                            <div data-component-id="table-inventory" data-component-type="table"
+                                data-component-variant="standard" class="w-full overflow-x-auto">
+                                <table class="w-full border-collapse text-left">
+                                    <thead>
+                                        <tr class="border-b border-outline">
+                                            <th scope="col"
+                                                class="py-gutter-xs pr-gutter-md font-label text-label-sm text-on-surface-muted">
+                                                <span data-design-text-token="label-sm">Date</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs px-gutter-md font-label text-label-sm text-on-surface-muted">
+                                                <span data-design-text-token="label-sm">Description</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs px-gutter-md font-label text-label-sm text-on-surface-muted text-right">
+                                                <span data-design-text-token="label-sm">Debit</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs px-gutter-md font-label text-label-sm text-on-surface-muted text-right">
+                                                <span data-design-text-token="label-sm">Credit</span>
+                                            </th>
+                                            <th scope="col"
+                                                class="py-gutter-xs pl-gutter-md font-label text-label-sm text-on-surface-muted text-right">
+                                                <span data-design-text-token="label-sm">Balance</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-outline-subtle">
+                                        <tr>
+                                            <td
+                                                class="py-gutter-xs pr-gutter-md font-body text-body-sm text-on-surface tabular-nums">
+                                                <span data-design-text-token="body-sm">01/01/2024</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm text-on-surface">
+                                                <span data-design-text-token="body-sm">INV/01/01/048</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">27,000,000,000</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface-muted text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">-</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs pl-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">27,000,000,000</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                class="py-gutter-xs pr-gutter-md font-body text-body-sm text-on-surface tabular-nums">
+                                                <span data-design-text-token="body-sm">08/01/2024</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm text-on-surface">
+                                                <span data-design-text-token="body-sm">INV/01/01/023</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">8,000,000,000</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs px-gutter-md font-body text-body-sm-semibold text-on-surface-muted text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">-</span>
+                                            </td>
+                                            <td
+                                                class="py-gutter-xs pl-gutter-md font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                                <span data-design-text-token="body-sm-semibold">35,000,000,000</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <footer class="flex justify-end pt-gutter-xs">
+                            <a href="#"
+                                class="font-label text-label-sm text-primary hover:underline transition-colors duration-state-change ease-state-change"
+                                data-design-text-token="label-sm">See More</a>
+                        </footer>
+                    </article>
+
+                    <!-- Bank Reconciliation Card (bottom left, wide strip) -->
+                    <article data-component-id="card-bank-reconciliation" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md">
+                        <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                                Bank Reconciliation</h2>
+                            <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                data-design-text-token="body-sm">01 Apr 2024 - 01 Apr 2025</span>
+                        </header>
+
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-gutter-md bg-surface rounded p-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Statement Ending Balance</span>
+                                <span class="font-title text-title-lg text-on-surface tabular-nums"
+                                    data-design-text-token="title-lg">IDR 150B</span>
+                            </div>
+
+                            <span class="font-headline text-headline-lg text-on-surface-muted select-none"
+                                aria-hidden="true">−</span>
+
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Cleared Balance</span>
+                                <span class="font-title text-title-lg text-on-surface tabular-nums"
+                                    data-design-text-token="title-lg">IDR 150B</span>
+                            </div>
+
+                            <span class="font-headline text-headline-lg text-on-surface-muted select-none"
+                                aria-hidden="true">=</span>
+
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Difference</span>
+                                <span class="font-title text-title-lg text-on-surface tabular-nums"
+                                    data-design-text-token="title-lg">IDR <span
+                                        class="text-success-text">0</span></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Right Column: Two Stacked Donut Cards -->
+                <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+                    <!-- Accounts Payable -->
+                    <article data-component-id="card-accounts-payable" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col items-center justify-between gap-gutter-md flex-1">
+                        <header class="w-full">
+                            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                                Accounts Payable</h2>
+                        </header>
+
+                        <div class="relative w-36 h-36 flex items-center justify-center">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" role="img" aria-label="78% Paid">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10"
+                                    class="text-track-muted"></circle>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10"
+                                    stroke-dasharray="205.84 263.89" stroke-linecap="round"
+                                    transform="rotate(-90 50 50)" class="text-kpi-crimson"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="font-headline text-headline-lg text-on-surface tabular-nums"
+                                    data-design-text-token="headline-lg">78%</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-gutter-xs text-center">
+                            <span class="font-label text-label-lg-semibold text-kpi-crimson tabular-nums"
+                                data-design-text-token="label-lg-semibold">78% Paid</span>
+                            <span class="font-body text-body-md-semibold text-on-surface-muted tabular-nums"
+                                data-design-text-token="body-md-semibold">Accounts: IDR 35B</span>
+                        </div>
+                    </article>
+
+                    <!-- Accounts Receivable -->
+                    <article data-component-id="card-accounts-receivable" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col items-center justify-between gap-gutter-md flex-1">
+                        <header class="w-full">
+                            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                                Accounts Receivable</h2>
+                        </header>
+
+                        <div class="relative w-36 h-36 flex items-center justify-center">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" role="img" aria-label="89% Received">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10"
+                                    class="text-track-muted"></circle>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10"
+                                    stroke-dasharray="234.87 263.89" stroke-linecap="round"
+                                    transform="rotate(-90 50 50)" class="text-kpi-amber"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="font-headline text-headline-lg text-on-surface tabular-nums"
+                                    data-design-text-token="headline-lg">89%</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-gutter-xs text-center">
+                            <span class="font-label text-label-lg-semibold text-warning-text tabular-nums"
+                                data-design-text-token="label-lg-semibold">89% Received</span>
+                            <span class="font-body text-body-md-semibold text-on-surface-muted tabular-nums"
+                                data-design-text-token="body-md-semibold">Accounts: IDR 55B</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices — HashMicro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#B3132B',
+                        'on-primary': '#FFFFFF',
+                        'primary-active': '#8A0D20',
+                        'primary-soft': '#FFEDEB',
+                        'kpi-amber': '#F5A100',
+                        'kpi-green': '#2DB52D',
+                        'kpi-crimson': '#C8102E',
+                        'success-text': '#15803D',
+                        'success-soft': '#DCFCE7',
+                        'warning-text': '#B45309',
+                        'warning-soft': '#FEF3C7',
+                        'surface': '#F5F5F7',
+                        'on-surface': '#1E293B',
+                        'surface-card': '#FFFFFF',
+                        'on-surface-card': '#1E293B',
+                        'on-surface-muted': '#475569',
+                        'outline': '#E2E8F0',
+                        'outline-subtle': '#F1F5F9',
+                        'track-muted': '#E5E7EB',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm-semibold': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'label-lg-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex bg-surface">
+        <!-- Left Sidebar (identical on every page) -->
+        <aside
+            class="w-60 shrink-0 bg-[#BF1E2E] text-on-primary sticky top-0 h-screen self-start flex flex-col px-gutter-md py-gutter-lg gap-gutter-xl">
+            <!-- HashMicro logo -->
+            <a href="dashboard.html" aria-label="HashMicro" class="block px-gutter-sm pt-gutter-sm">
+                <img src="logo-white.png" alt="HashMicro" class="w-44 h-auto block">
+            </a>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-sm">
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+                    <span class="font-label text-label-lg ">Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+                    <span class="font-label text-label-lg ">Sales</span>
+                </a>
+                <a href="dashboard.html" aria-current="page"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg bg-[#90070B] ring-1 ring-inset ring-[#A30C16] text-on-primary shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">currency_exchange</span>
+                    <span class="font-label text-label-lg font-semibold">Accounting</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+                    <span class="font-label text-label-lg ">Inventory</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+                    <span class="font-label text-label-lg ">Procurement</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+                    <span class="font-label text-label-lg ">POS</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Page Header -->
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-baseline gap-gutter-md">
+                    <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                        Invoices</h1>
+                    <span class="font-body text-body-md text-on-surface-muted tabular-nums"
+                        data-design-text-token="body-md">Accounting / 01/04/24 - 01/04/25</span>
+                </div>
+                <button type="button"
+                    class="bg-primary text-on-primary hover:bg-primary-active rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-xs font-label text-label-lg-semibold transition-colors duration-state-change ease-state-change shadow-sm">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-lg-semibold">Create Invoice</span>
+                </button>
+            </header>
+
+            <!-- Accounting sub-navigation (same on every page) -->
+            <nav aria-label="Accounting sections" class="flex flex-wrap gap-gutter-xs border-b border-outline -mt-gutter-sm">
+                <a href="dashboard.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Overview</a>
+                <a href="invoice.html" aria-current="page"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-[#BF1E2E] font-label text-label-lg-semibold text-[#BF1E2E]">Invoices</a>
+                <a href="budget.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Budget</a>
+                <a href="tax.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Tax</a>
+                <a href="bankrecon.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Reconciliation</a>
+            </nav>
+
+            <!-- Top Summary Cards (Row of 4) -->
+            <section aria-label="Invoice Summary"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+                <!-- Total Invoiced -->
+                <article data-component-id="summary-total-invoiced" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">Total Invoiced</span>
+                        <span class="material-symbols-outlined text-title-lg text-on-surface-muted"
+                            aria-hidden="true">receipt_long</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-on-surface tabular-nums"
+                        data-design-text-token="headline-lg">IDR 55.0B</p>
+                </article>
+
+                <!-- Paid -->
+                <article data-component-id="summary-paid" data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">Paid</span>
+                        <span class="material-symbols-outlined text-title-lg text-success-text"
+                            aria-hidden="true">check_circle</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-success-text tabular-nums"
+                        data-design-text-token="headline-lg">IDR 48.95B</p>
+                </article>
+
+                <!-- Overdue -->
+                <article data-component-id="summary-overdue" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">Overdue</span>
+                        <span class="material-symbols-outlined text-title-lg text-primary"
+                            aria-hidden="true">warning</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-primary tabular-nums"
+                        data-design-text-token="headline-lg">IDR 4.25B</p>
+                </article>
+
+                <!-- Draft -->
+                <article data-component-id="summary-draft" data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">Draft</span>
+                        <span class="material-symbols-outlined text-title-lg text-on-surface-muted"
+                            aria-hidden="true">edit_note</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-on-surface-muted tabular-nums"
+                        data-design-text-token="headline-lg">IDR 1.80B</p>
+                </article>
+            </section>
+
+            <!-- Main Split: Filterable Table (left) + Invoice Preview Panel (right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+                <!-- Filterable Invoices Table Card -->
+                <article data-component-id="card-invoices-table" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="lg:col-span-8 bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md">
+                    <!-- Filter Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                        <div class="relative flex-1 min-w-52 max-w-xs">
+                            <span
+                                class="material-symbols-outlined text-title-md text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                                aria-hidden="true">search</span>
+                            <input id="invoice-search" type="search" placeholder="Search invoice or customer..."
+                                aria-label="Search invoices"
+                                class="w-full pl-9 pr-3 py-gutter-xs rounded border border-outline bg-surface text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-gutter-xs" role="group"
+                            aria-label="Filter by status">
+                            <button type="button" data-status-filter="all"
+                                class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                                <span data-design-text-token="label-sm">All</span>
+                            </button>
+                            <button type="button" data-status-filter="Paid"
+                                class="px-3 py-1.5 rounded bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                                <span data-design-text-token="label-sm">Paid</span>
+                            </button>
+                            <button type="button" data-status-filter="Pending"
+                                class="px-3 py-1.5 rounded bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                                <span data-design-text-token="label-sm">Pending</span>
+                            </button>
+                            <button type="button" data-status-filter="Overdue"
+                                class="px-3 py-1.5 rounded bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                                <span data-design-text-token="label-sm">Overdue</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Invoices Table -->
+                    <div data-component-id="table-invoices" data-component-type="table"
+                        data-component-variant="interactive" class="w-full overflow-x-auto">
+                        <table class="w-full border-collapse text-left">
+                            <thead>
+                                <tr class="border-b border-outline">
+                                    <th scope="col"
+                                        class="py-gutter-sm pr-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Invoice No</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Customer</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Date</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Due Date</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted text-right">
+                                        <span data-design-text-token="label-sm">Amount</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm pl-gutter-sm font-label text-label-sm text-on-surface-muted text-right">
+                                        <span data-design-text-token="label-sm">Status</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoice-tbody" class="divide-y divide-outline-subtle">
+                                <tr data-invoice="INV/25/01/001" data-customer="PT Nusantara Logistics"
+                                    data-email="ap@nusantaralogistics.co.id" data-date="01/01/2025"
+                                    data-due="31/01/2025" data-amount="IDR 12,000,000,000" data-status="Paid"
+                                    class="bg-surface cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/001</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Nusantara Logistics</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">01/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">31/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">12,000,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Paid</span>
+                                    </td>
+                                </tr>
+
+                                <tr data-invoice="INV/25/01/002" data-customer="PT Sinar Mas Agro"
+                                    data-email="finance@sinarmasagro.co.id" data-date="05/01/2025" data-due="04/02/2025"
+                                    data-amount="IDR 4,500,000,000" data-status="Paid"
+                                    class="cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/002</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Sinar Mas Agro</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">05/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">04/02/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">4,500,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Paid</span>
+                                    </td>
+                                </tr>
+
+                                <tr data-invoice="INV/25/01/003" data-customer="PT Astra Components"
+                                    data-email="billing@astracomponents.co.id" data-date="10/01/2025"
+                                    data-due="25/01/2025" data-amount="IDR 2,750,000,000" data-status="Overdue"
+                                    class="cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/003</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Astra Components</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">10/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm">25/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">2,750,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm"
+                                            data-design-text-token="label-sm">Overdue</span>
+                                    </td>
+                                </tr>
+
+                                <tr data-invoice="INV/25/01/004" data-customer="PT Indofood Makmur"
+                                    data-email="ap@indofoodmakmur.co.id" data-date="18/01/2025" data-due="17/02/2025"
+                                    data-amount="IDR 2,510,000,000" data-status="Pending"
+                                    class="cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/004</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Indofood Makmur</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">18/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">17/02/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">2,510,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Pending</span>
+                                    </td>
+                                </tr>
+
+                                <tr data-invoice="INV/25/01/005" data-customer="PT Krakatau Steel"
+                                    data-email="treasury@krakatausteel.co.id" data-date="22/01/2025"
+                                    data-due="06/02/2025" data-amount="IDR 1,500,000,000" data-status="Overdue"
+                                    class="cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/005</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Krakatau Steel</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">22/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm">06/02/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">1,500,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm"
+                                            data-design-text-token="label-sm">Overdue</span>
+                                    </td>
+                                </tr>
+
+                                <tr data-invoice="INV/25/01/006" data-customer="PT Semen Gresik"
+                                    data-email="ap@semengresik.co.id" data-date="28/01/2025" data-due="27/02/2025"
+                                    data-amount="IDR 3,200,000,000" data-status="Pending"
+                                    class="cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/006</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Semen Gresik</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">28/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">27/02/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">3,200,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Pending</span>
+                                    </td>
+                                </tr>
+
+                                <tr data-invoice="INV/25/01/007" data-customer="PT Telekomunikasi Selular"
+                                    data-email="vendor.pay@telkomsel.co.id" data-date="30/01/2025" data-due="01/03/2025"
+                                    data-amount="IDR 8,000,000,000" data-status="Paid"
+                                    class="cursor-pointer hover:bg-surface transition-colors duration-state-change ease-state-change">
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">INV/25/01/007</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Telekomunikasi Selular</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">30/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">01/03/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">8,000,000,000</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Paid</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Right-Side Invoice Preview Panel -->
+                <aside data-component-id="panel-invoice-preview" data-component-type="card"
+                    data-component-variant="elevated" aria-label="Invoice Preview"
+                    class="lg:col-span-4 bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-lg">
+                    <div class="flex flex-col gap-gutter-md">
+                        <!-- Panel Header -->
+                        <header
+                            class="flex items-start justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span class="font-label text-label-sm text-on-surface-muted"
+                                    data-design-text-token="label-sm">Invoice Preview</span>
+                                <h2 id="preview-invoice-no"
+                                    class="font-title text-title-lg text-on-surface tabular-nums"
+                                    data-design-text-token="title-lg">INV/25/01/001</h2>
+                            </div>
+                            <span id="preview-status"
+                                class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                data-design-text-token="label-sm">Paid</span>
+                        </header>
+
+                        <!-- Customer & Dates -->
+                        <div class="flex flex-col gap-gutter-sm bg-surface rounded p-gutter-md">
+                            <div class="flex flex-col">
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Billed To</span>
+                                <span id="preview-customer" class="font-body text-body-md-semibold text-on-surface"
+                                    data-design-text-token="body-md-semibold">PT Nusantara Logistics</span>
+                                <span id="preview-email" class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">ap@nusantaralogistics.co.id</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-outline">
+                                <div class="flex flex-col">
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">Issue Date</span>
+                                    <span id="preview-date"
+                                        class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">01/01/2025</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">Due Date</span>
+                                    <span id="preview-due"
+                                        class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">31/01/2025</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Line Items Summary -->
+                        <div class="flex flex-col gap-gutter-xs">
+                            <span class="font-label text-label-sm text-on-surface-muted"
+                                data-design-text-token="label-sm">Line Items</span>
+                            <div class="divide-y divide-outline-subtle border-y border-outline-subtle">
+                                <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                                    <span class="font-body text-body-sm text-on-surface"
+                                        data-design-text-token="body-sm">Enterprise Fleet Lease (Q1)</span>
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">8,500,000,000</span>
+                                </div>
+                                <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                                    <span class="font-body text-body-sm text-on-surface"
+                                        data-design-text-token="body-sm">Warehouse Operations Fee</span>
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">2,310,810,811</span>
+                                </div>
+                                <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">PPN (11%)</span>
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">1,189,189,189</span>
+                                </div>
+                            </div>
+                            <div class="pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Total</span>
+                                <span id="preview-amount" class="font-title text-title-md text-primary tabular-nums"
+                                    data-design-text-token="title-md">IDR 12,000,000,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Recurring Invoice Toggle -->
+                        <div class="flex items-center justify-between gap-gutter-md bg-surface rounded p-gutter-md">
+                            <div class="flex flex-col">
+                                <span class="font-label text-label-lg-semibold text-on-surface"
+                                    data-design-text-token="label-lg-semibold">Recurring Invoice</span>
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Auto-issue monthly on the 1st</span>
+                            </div>
+                            <button id="recurring-toggle" type="button" role="switch" aria-checked="false"
+                                aria-label="Toggle recurring invoice"
+                                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-track-muted transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary">
+                                <span id="recurring-knob"
+                                    class="pointer-events-none inline-block h-5 w-5 translate-x-0.5 translate-y-0.5 rounded-full bg-surface-card shadow transition-transform duration-state-change ease-state-change"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Credit Note Action -->
+                    <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline">
+                        <button type="button"
+                            class="w-full border border-primary text-primary hover:bg-primary-soft rounded px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-xs font-label text-label-lg-semibold transition-colors duration-state-change ease-state-change">
+                            <span class="material-symbols-outlined text-title-lg"
+                                aria-hidden="true">assignment_return</span>
+                            <span data-design-text-token="label-lg-semibold">Issue Credit Note</span>
+                        </button>
+                    </footer>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const searchInput = document.getElementById('invoice-search');
+            const filterButtons = document.querySelectorAll('[data-status-filter]');
+            const rows = document.querySelectorAll('#invoice-tbody tr');
+            let activeStatus = 'all';
+
+            function applyFilters() {
+                const query = (searchInput.value || '').trim().toLowerCase();
+                rows.forEach((row) => {
+                    const inv = row.dataset.invoice.toLowerCase();
+                    const cust = row.dataset.customer.toLowerCase();
+                    const status = row.dataset.status;
+                    const matchesQuery = !query || inv.includes(query) || cust.includes(query);
+                    const matchesStatus = activeStatus === 'all' || status === activeStatus;
+                    row.classList.toggle('hidden', !(matchesQuery && matchesStatus));
+                });
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeStatus = btn.dataset.statusFilter;
+                    filterButtons.forEach((b) => {
+                        const isSelected = b === btn;
+                        b.classList.toggle('bg-primary', isSelected);
+                        b.classList.toggle('text-on-primary', isSelected);
+                        b.classList.toggle('bg-surface', !isSelected);
+                        b.classList.toggle('text-on-surface-muted', !isSelected);
+                    });
+                    applyFilters();
+                });
+            });
+
+            const statusClasses = {
+                Paid: 'inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm',
+                Pending: 'inline-block px-2.5 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm',
+                Overdue: 'inline-block px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm',
+            };
+
+            rows.forEach((row) => {
+                row.addEventListener('click', () => {
+                    rows.forEach((r) => r.classList.remove('bg-surface'));
+                    row.classList.add('bg-surface');
+                    document.getElementById('preview-invoice-no').textContent = row.dataset.invoice;
+                    document.getElementById('preview-customer').textContent = row.dataset.customer;
+                    document.getElementById('preview-email').textContent = row.dataset.email;
+                    document.getElementById('preview-date').textContent = row.dataset.date;
+                    document.getElementById('preview-due').textContent = row.dataset.due;
+                    document.getElementById('preview-amount').textContent = row.dataset.amount;
+                    const statusEl = document.getElementById('preview-status');
+                    statusEl.textContent = row.dataset.status;
+                    statusEl.className = statusClasses[row.dataset.status] || statusClasses.Pending;
+                });
+            });
+
+            const toggleBtn = document.getElementById('recurring-toggle');
+            const toggleKnob = document.getElementById('recurring-knob');
+            toggleBtn.addEventListener('click', () => {
+                const checked = toggleBtn.getAttribute('aria-checked') === 'true';
+                const next = !checked;
+                toggleBtn.setAttribute('aria-checked', String(next));
+                toggleBtn.classList.toggle('bg-primary', next);
+                toggleBtn.classList.toggle('bg-track-muted', !next);
+                toggleKnob.classList.toggle('translate-x-5', next);
+                toggleKnob.classList.toggle('translate-x-0.5', !next);
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>

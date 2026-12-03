@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Reconciliation — HashMicro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#B3132B',
+                        'on-primary': '#FFFFFF',
+                        'primary-active': '#8A0D20',
+                        'primary-soft': '#FFEDEB',
+                        'kpi-amber': '#F5A100',
+                        'kpi-green': '#2DB52D',
+                        'kpi-crimson': '#C8102E',
+                        'success-text': '#15803D',
+                        'success-soft': '#DCFCE7',
+                        'warning-text': '#B45309',
+                        'warning-soft': '#FEF3C7',
+                        'surface': '#F5F5F7',
+                        'on-surface': '#1E293B',
+                        'surface-card': '#FFFFFF',
+                        'on-surface-card': '#1E293B',
+                        'on-surface-muted': '#475569',
+                        'outline': '#E2E8F0',
+                        'outline-subtle': '#F1F5F9',
+                        'track-muted': '#E5E7EB',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm-semibold': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'label-lg-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex bg-surface">
+        <!-- Left Sidebar (identical on every page) -->
+        <aside
+            class="w-60 shrink-0 bg-[#BF1E2E] text-on-primary sticky top-0 h-screen self-start flex flex-col px-gutter-md py-gutter-lg gap-gutter-xl">
+            <!-- HashMicro logo -->
+            <a href="dashboard.html" aria-label="HashMicro" class="block px-gutter-sm pt-gutter-sm">
+                <img src="logo-white.png" alt="HashMicro" class="w-44 h-auto block">
+            </a>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-sm">
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+                    <span class="font-label text-label-lg ">Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+                    <span class="font-label text-label-lg ">Sales</span>
+                </a>
+                <a href="dashboard.html" aria-current="page"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg bg-[#90070B] ring-1 ring-inset ring-[#A30C16] text-on-primary shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">currency_exchange</span>
+                    <span class="font-label text-label-lg font-semibold">Accounting</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+                    <span class="font-label text-label-lg ">Inventory</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+                    <span class="font-label text-label-lg ">Procurement</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+                    <span class="font-label text-label-lg ">POS</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Page Header -->
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-baseline gap-gutter-md">
+                    <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Bank
+                        Reconciliation</h1>
+                    <span class="font-body text-body-md text-on-surface-muted tabular-nums"
+                        data-design-text-token="body-md">1-1000 Cash &amp; Cash Equivalent · 01 Apr 2024 - 01 Apr
+                        2025</span>
+                </div>
+                <button id="auto-map-btn" type="button"
+                    class="bg-primary text-on-primary hover:bg-primary-active rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-xs font-label text-label-lg-semibold transition-colors duration-state-change ease-state-change shadow-sm">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_fix_high</span>
+                    <span id="auto-map-label" data-design-text-token="label-lg-semibold">Auto Map to COA</span>
+                </button>
+            </header>
+
+            <!-- Accounting sub-navigation (same on every page) -->
+            <nav aria-label="Accounting sections" class="flex flex-wrap gap-gutter-xs border-b border-outline -mt-gutter-sm">
+                <a href="dashboard.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Overview</a>
+                <a href="invoice.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Invoices</a>
+                <a href="budget.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Budget</a>
+                <a href="tax.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Tax</a>
+                <a href="bankrecon.html" aria-current="page"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-[#BF1E2E] font-label text-label-lg-semibold text-[#BF1E2E]">Reconciliation</a>
+            </nav>
+
+            <!-- Reconciliation Summary Strip -->
+            <section aria-label="Reconciliation Summary" data-component-id="card-recon-summary"
+                data-component-type="card" data-component-variant="elevated"
+                class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-wrap items-center justify-between gap-gutter-lg">
+                <div class="flex flex-wrap items-center gap-gutter-xl">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface-muted"
+                            data-design-text-token="body-sm">Statement Ending Balance</span>
+                        <span class="font-title text-title-lg text-on-surface tabular-nums"
+                            data-design-text-token="title-lg">IDR 150B</span>
+                    </div>
+                    <span class="font-headline text-headline-lg text-on-surface-muted select-none"
+                        aria-hidden="true">−</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface-muted"
+                            data-design-text-token="body-sm">Cleared Balance</span>
+                        <span class="font-title text-title-lg text-on-surface tabular-nums"
+                            data-design-text-token="title-lg">IDR 150B</span>
+                    </div>
+                    <span class="font-headline text-headline-lg text-on-surface-muted select-none"
+                        aria-hidden="true">=</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface-muted"
+                            data-design-text-token="body-sm">Difference</span>
+                        <span class="font-title text-title-lg text-on-surface tabular-nums"
+                            data-design-text-token="title-lg">IDR <span class="text-success-text">0</span></span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-md">
+                    <span
+                        class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                        data-design-text-token="label-sm">
+                        4 Auto-Matched
+                    </span>
+                    <span id="unmatched-pill"
+                        class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                        data-design-text-token="label-sm">
+                        2 Unmatched
+                    </span>
+                </div>
+            </section>
+
+            <!-- Two-Column Matching View -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+                <!-- Left Column: Bank Statement Lines -->
+                <section aria-label="Bank Statement Lines" data-component-id="card-bank-lines"
+                    data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md">
+                    <header
+                        class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                        <div class="flex flex-col">
+                            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                                Bank Statement Lines</h2>
+                            <span class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm">Bank Mandiri Corporate · Acct 102-00-984120</span>
+                        </div>
+                        <span class="material-symbols-outlined text-title-lg text-on-surface-muted"
+                            aria-hidden="true">account_balance</span>
+                    </header>
+
+                    <div class="flex flex-col gap-gutter-sm">
+                        <!-- Row 1: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">01/01/2025</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">RTGS IN · PT NUSANTARA LOGISTICS</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">Ref: BM-20250101-8841</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+12,000,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">05/01/2025</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">SKN IN · PT SINAR MAS AGRO</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">Ref: BM-20250105-9102</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+4,500,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Unmatched (Amber) -->
+                        <div data-recon-row="unmatched"
+                            class="bg-warning-soft/70 border border-warning-text/25 rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">12/01/2025</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">OUTWARD WIRE · CLOUD INFRA FEE</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">Ref: BM-20250112-4409</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-primary tabular-nums"
+                                    data-design-text-token="body-md-semibold">-3,000,000,000</span>
+                                <span data-status-badge
+                                    class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Unmatched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">25/01/2025</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">RTGS IN · PT INDOFOOD MAKMUR</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">Ref: BM-20250125-7721</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+2,510,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Unmatched (Amber) -->
+                        <div data-recon-row="unmatched"
+                            class="bg-warning-soft/70 border border-warning-text/25 rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">28/01/2025</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">BANK ADMIN &amp; RTGS CHARGE</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">Ref: BM-20250128-0014</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-primary tabular-nums"
+                                    data-design-text-token="body-md-semibold">-2,500,000</span>
+                                <span data-status-badge
+                                    class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Unmatched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 6: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                        data-design-text-token="body-sm-semibold">30/01/2025</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">RTGS IN · PT TELEKOMUNIKASI SELULAR</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">Ref: BM-20250130-9930</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+8,000,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: System Transactions -->
+                <section aria-label="System Transactions" data-component-id="card-system-transactions"
+                    data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md">
+                    <header
+                        class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                        <div class="flex flex-col">
+                            <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                                System Transactions</h2>
+                            <span class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm">General Ledger · Account 1-1000</span>
+                        </div>
+                        <span class="material-symbols-outlined text-title-lg text-on-surface-muted"
+                            aria-hidden="true">menu_book</span>
+                    </header>
+
+                    <div class="flex flex-col gap-gutter-sm">
+                        <!-- Row 1: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-primary tabular-nums"
+                                        data-design-text-token="body-sm-semibold">INV/25/01/001</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">AR Receipt · PT Nusantara</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">COA: 1-1100 Accounts Receivable</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+12,000,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-primary tabular-nums"
+                                        data-design-text-token="body-sm-semibold">INV/25/01/002</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">AR Receipt · PT Sinar Mas</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">COA: 1-1100 Accounts Receivable</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+4,500,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Unmatched (Amber) -->
+                        <div data-recon-row="unmatched"
+                            class="bg-warning-soft/70 border border-warning-text/25 rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-primary tabular-nums"
+                                        data-design-text-token="body-sm-semibold">INV/25/01/003</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">IT Cloud Expense</span>
+                                </div>
+                                <span data-coa-label data-mapped-coa="COA: 6-2100 Cloud Infrastructure"
+                                    class="font-body text-body-sm text-warning-text"
+                                    data-design-text-token="body-sm">Suggested: 6-2100 Cloud Infrastructure</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-primary tabular-nums"
+                                    data-design-text-token="body-md-semibold">-3,000,000,000</span>
+                                <span data-status-badge
+                                    class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Needs COA</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-primary tabular-nums"
+                                        data-design-text-token="body-sm-semibold">INV/25/01/004</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">AR Receipt · PT Indofood</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">COA: 1-1100 Accounts Receivable</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+2,510,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Unmatched (Amber) -->
+                        <div data-recon-row="unmatched"
+                            class="bg-warning-soft/70 border border-warning-text/25 rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-on-surface-muted"
+                                        data-design-text-token="body-sm-semibold">Pending Entry</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">Bank Service Fee</span>
+                                </div>
+                                <span data-coa-label data-mapped-coa="COA: 6-9100 Bank Charges"
+                                    class="font-body text-body-sm text-warning-text"
+                                    data-design-text-token="body-sm">Suggested: 6-9100 Bank Charges</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-primary tabular-nums"
+                                    data-design-text-token="body-md-semibold">-2,500,000</span>
+                                <span data-status-badge
+                                    class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Unmapped</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 6: Matched (Green) -->
+                        <div
+                            class="bg-success-soft/60 border border-success-text/20 rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs min-w-0">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span class="font-body text-body-sm-semibold text-primary tabular-nums"
+                                        data-design-text-token="body-sm-semibold">INV/25/01/007</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted"
+                                        data-design-text-token="body-sm">AR Receipt · PT Telkomsel</span>
+                                </div>
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">COA: 1-1100 Accounts Receivable</span>
+                            </div>
+                            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                                <span class="font-body text-body-md-semibold text-success-text tabular-nums"
+                                    data-design-text-token="body-md-semibold">+8,000,000,000</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Matched</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('auto-map-btn');
+            const label = document.getElementById('auto-map-label');
+            const unmatchedPill = document.getElementById('unmatched-pill');
+
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-recon-row="unmatched"]').forEach((row) => {
+                    row.classList.remove('bg-warning-soft/70', 'border-warning-text/25');
+                    row.classList.add('bg-success-soft/60', 'border-success-text/20');
+                    const badge = row.querySelector('[data-status-badge]');
+                    if (badge) {
+                        badge.textContent = 'Matched';
+                        badge.className = 'px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm';
+                    }
+                    const coaLabel = row.querySelector('[data-coa-label]');
+                    if (coaLabel && coaLabel.dataset.mappedCoa) {
+                        coaLabel.textContent = coaLabel.dataset.mappedCoa;
+                        coaLabel.classList.remove('text-warning-text');
+                        coaLabel.classList.add('text-on-surface-muted');
+                    }
+                });
+                if (unmatchedPill) {
+                    unmatchedPill.textContent = '0 Unmatched';
+                    unmatchedPill.className = 'inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-success-soft text-success-text font-label text-label-sm';
+                }
+                label.textContent = 'All Mapped to COA';
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>

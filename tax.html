@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax &amp; Compliance — HashMicro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#B3132B',
+                        'on-primary': '#FFFFFF',
+                        'primary-active': '#8A0D20',
+                        'primary-soft': '#FFEDEB',
+                        'kpi-amber': '#F5A100',
+                        'kpi-green': '#2DB52D',
+                        'kpi-crimson': '#C8102E',
+                        'success-text': '#15803D',
+                        'success-soft': '#DCFCE7',
+                        'warning-text': '#B45309',
+                        'warning-soft': '#FEF3C7',
+                        'surface': '#F5F5F7',
+                        'on-surface': '#1E293B',
+                        'surface-card': '#FFFFFF',
+                        'on-surface-card': '#1E293B',
+                        'on-surface-muted': '#475569',
+                        'outline': '#E2E8F0',
+                        'outline-subtle': '#F1F5F9',
+                        'track-muted': '#E5E7EB',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm-semibold': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'label-lg-semibold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex bg-surface">
+        <!-- Left Sidebar (identical on every page) -->
+        <aside
+            class="w-60 shrink-0 bg-[#BF1E2E] text-on-primary sticky top-0 h-screen self-start flex flex-col px-gutter-md py-gutter-lg gap-gutter-xl">
+            <!-- HashMicro logo -->
+            <a href="dashboard.html" aria-label="HashMicro" class="block px-gutter-sm pt-gutter-sm">
+                <img src="logo-white.png" alt="HashMicro" class="w-44 h-auto block">
+            </a>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-sm">
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+                    <span class="font-label text-label-lg ">Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+                    <span class="font-label text-label-lg ">Sales</span>
+                </a>
+                <a href="dashboard.html" aria-current="page"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg bg-[#90070B] ring-1 ring-inset ring-[#A30C16] text-on-primary shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">currency_exchange</span>
+                    <span class="font-label text-label-lg font-semibold">Accounting</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+                    <span class="font-label text-label-lg ">Inventory</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+                    <span class="font-label text-label-lg ">Procurement</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-gutter-md h-11 px-gutter-md rounded-lg text-on-primary/95 hover:bg-[#90070B]/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+                    <span class="font-label text-label-lg ">POS</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Page Header -->
+            <header class="flex flex-wrap items-baseline gap-gutter-md">
+                <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Tax
+                    &amp; Compliance</h1>
+                <span class="font-body text-body-md text-on-surface-muted tabular-nums"
+                    data-design-text-token="body-md">Accounting / 01/04/24 - 01/04/25</span>
+            </header>
+
+            <!-- Accounting sub-navigation (same on every page) -->
+            <nav aria-label="Accounting sections" class="flex flex-wrap gap-gutter-xs border-b border-outline -mt-gutter-sm">
+                <a href="dashboard.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Overview</a>
+                <a href="invoice.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Invoices</a>
+                <a href="budget.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Budget</a>
+                <a href="tax.html" aria-current="page"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-[#BF1E2E] font-label text-label-lg-semibold text-[#BF1E2E]">Tax</a>
+                <a href="bankrecon.html"
+                    class="px-gutter-md py-gutter-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-on-surface-muted hover:text-[#BF1E2E] hover:border-[#BF1E2E]/40 transition-colors duration-state-change ease-state-change">Reconciliation</a>
+            </nav>
+
+            <!-- Top Summary Cards (Row of 3) -->
+            <section aria-label="Tax Summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+                <!-- VAT (PPN) Payable -->
+                <article data-component-id="card-vat-payable" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">VAT (PPN) Payable</span>
+                        <span class="material-symbols-outlined text-title-lg text-primary"
+                            aria-hidden="true">account_balance</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-on-surface tabular-nums"
+                        data-design-text-token="headline-lg">IDR 1.85B</p>
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                        data-design-text-token="body-sm">Output: IDR 3.12B · Input: IDR 1.27B</span>
+                </article>
+
+                <!-- Income Tax (PPh) Withheld -->
+                <article data-component-id="card-pph-withheld" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">Income Tax (PPh) Withheld</span>
+                        <span class="material-symbols-outlined text-title-lg text-warning-text"
+                            aria-hidden="true">receipt</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-on-surface tabular-nums"
+                        data-design-text-token="headline-lg">IDR 940M</p>
+                    <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">PPh 21,
+                        23 &amp; 4(2) · Current Period</span>
+                </article>
+
+                <!-- e-Faktur Status -->
+                <article data-component-id="card-efaktur-status" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-muted"
+                            data-design-text-token="label-sm">e-Faktur Status</span>
+                        <span class="material-symbols-outlined text-title-lg text-success-text"
+                            aria-hidden="true">verified</span>
+                    </div>
+                    <p class="font-headline text-headline-lg text-success-text tabular-nums"
+                        data-design-text-token="headline-lg">98.4% Approved</p>
+                    <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                        data-design-text-token="body-sm">184 of 187 NSFP synced with DJP</span>
+                </article>
+            </section>
+
+            <!-- Main Content Split: Tax Invoices Table (left) + Upcoming Deadlines (right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+                <!-- Tax Invoices Table Card -->
+                <article data-component-id="card-tax-invoices" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="lg:col-span-8 bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md">
+                    <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                        <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">Tax
+                            Invoices (e-Faktur)</h2>
+                        <span class="font-body text-body-sm text-on-surface-muted"
+                            data-design-text-token="body-sm">Period: Jan 2025</span>
+                    </header>
+
+                    <div data-component-id="table-tax-invoices" data-component-type="table"
+                        data-component-variant="standard" class="w-full overflow-x-auto">
+                        <table class="w-full border-collapse text-left">
+                            <thead>
+                                <tr class="border-b border-outline">
+                                    <th scope="col"
+                                        class="py-gutter-sm pr-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Faktur No</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Counterparty</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted">
+                                        <span data-design-text-token="label-sm">Tax Date</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted text-right">
+                                        <span data-design-text-token="label-sm">DPP (IDR)</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm px-gutter-sm font-label text-label-sm text-on-surface-muted text-right">
+                                        <span data-design-text-token="label-sm">PPN 11%</span>
+                                    </th>
+                                    <th scope="col"
+                                        class="py-gutter-sm pl-gutter-sm font-label text-label-sm text-on-surface-muted text-right">
+                                        <span data-design-text-token="label-sm">Status</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-subtle">
+                                <tr>
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">010.004-25.48102911</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Nusantara Logistics</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">01/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">10,810,810,811</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">1,189,189,189</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Approved</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">010.004-25.48102912</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Sinar Mas Agro</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">05/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">4,054,054,054</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">445,945,946</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Approved</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">010.004-25.48102913</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Astra Components</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">10/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">2,477,477,477</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">272,522,523</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Pending</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">010.004-25.48102914</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Indofood Makmur</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">18/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">2,261,261,261</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">248,738,739</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Approved</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">010.004-25.48102915</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Krakatau Steel</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">22/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">1,351,351,351</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">148,648,649</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm"
+                                            data-design-text-token="label-sm">Rejected</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        class="py-gutter-sm pr-gutter-sm font-body text-body-sm-semibold text-primary tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">010.004-25.48102916</span>
+                                    </td>
+                                    <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface">
+                                        <span data-design-text-token="body-sm">PT Telekomunikasi Selular</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                                        <span data-design-text-token="body-sm">30/01/2025</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">7,207,207,207</span>
+                                    </td>
+                                    <td
+                                        class="py-gutter-sm px-gutter-sm font-body text-body-sm-semibold text-on-surface text-right tabular-nums">
+                                        <span data-design-text-token="body-sm-semibold">792,792,793</span>
+                                    </td>
+                                    <td class="py-gutter-sm pl-gutter-sm text-right">
+                                        <span
+                                            class="inline-block px-2.5 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                            data-design-text-token="label-sm">Approved</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Reminder List: Upcoming Tax Filing Deadlines -->
+                <aside data-component-id="panel-tax-deadlines" data-component-type="card"
+                    data-component-variant="elevated" aria-label="Upcoming Tax Filing Deadlines"
+                    class="lg:col-span-4 bg-surface-card text-on-surface-card rounded-lg p-gutter-lg shadow-[0_2px_12px_rgba(15,23,42,0.05)] flex flex-col gap-gutter-md">
+                    <header
+                        class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                        <h2 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">
+                            Filing Deadlines</h2>
+                        <span class="material-symbols-outlined text-title-lg text-primary"
+                            aria-hidden="true">event_upcoming</span>
+                    </header>
+
+                    <ul class="flex flex-col gap-gutter-sm">
+                        <!-- Deadline 1 -->
+                        <li
+                            class="bg-primary-soft/60 border border-primary/20 rounded p-gutter-md flex flex-col gap-gutter-xs">
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                                <span class="font-label text-label-lg-semibold text-on-surface"
+                                    data-design-text-token="label-lg-semibold">SPT Masa PPh 21/26</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm"
+                                    data-design-text-token="label-sm">Due Soon</span>
+                            </div>
+                            <span class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm">Monthly Employee Withholding Tax</span>
+                            <div class="flex items-center justify-between pt-gutter-xs">
+                                <span class="font-body text-body-sm-semibold text-primary tabular-nums"
+                                    data-design-text-token="body-sm-semibold">10 Feb 2025</span>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">IDR 410M</span>
+                            </div>
+                        </li>
+
+                        <!-- Deadline 2 -->
+                        <li class="bg-surface rounded p-gutter-md flex flex-col gap-gutter-xs">
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                                <span class="font-label text-label-lg-semibold text-on-surface"
+                                    data-design-text-token="label-lg-semibold">SPT Masa PPh 23 &amp; 4(2)</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">In Review</span>
+                            </div>
+                            <span class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm">Vendor &amp; Rental Withholding Return</span>
+                            <div class="flex items-center justify-between pt-gutter-xs">
+                                <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                    data-design-text-token="body-sm-semibold">20 Feb 2025</span>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">IDR 530M</span>
+                            </div>
+                        </li>
+
+                        <!-- Deadline 3 -->
+                        <li class="bg-surface rounded p-gutter-md flex flex-col gap-gutter-xs">
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                                <span class="font-label text-label-lg-semibold text-on-surface"
+                                    data-design-text-token="label-lg-semibold">SPT Masa PPN (e-Faktur)</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm"
+                                    data-design-text-token="label-sm">Ready</span>
+                            </div>
+                            <span class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm">Monthly VAT Reconciliation &amp; Filing</span>
+                            <div class="flex items-center justify-between pt-gutter-xs">
+                                <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                    data-design-text-token="body-sm-semibold">28 Feb 2025</span>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                                    data-design-text-token="body-sm">IDR 1.85B</span>
+                            </div>
+                        </li>
+
+                        <!-- Deadline 4 -->
+                        <li class="bg-surface rounded p-gutter-md flex flex-col gap-gutter-xs">
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                                <span class="font-label text-label-lg-semibold text-on-surface"
+                                    data-design-text-token="label-lg-semibold">SPT Tahunan Badan</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-full bg-outline text-on-surface-muted font-label text-label-sm"
+                                    data-design-text-token="label-sm">Scheduled</span>
+                            </div>
+                            <span class="font-body text-body-sm text-on-surface-muted"
+                                data-design-text-token="body-sm">Annual Corporate Income Tax (PPh 29)</span>
+                            <div class="flex items-center justify-between pt-gutter-xs">
+                                <span class="font-body text-body-sm-semibold text-on-surface tabular-nums"
+                                    data-design-text-token="body-sm-semibold">30 Apr 2025</span>
+                                <span class="font-body text-body-sm text-on-surface-muted"
+                                    data-design-text-token="body-sm">Drafting</span>
+                            </div>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+
+</body>
+
+</html>
